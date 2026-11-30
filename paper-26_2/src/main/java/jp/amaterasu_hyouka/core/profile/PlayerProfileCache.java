@@ -3,8 +3,6 @@ package jp.amaterasu_hyouka.core.profile;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 
 import java.util.Map;
 import java.util.UUID;
@@ -14,7 +12,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PlayerProfileCache {
     private PlayerProfileCache(){}
 
-    private static final long CLEAR_INTERVAL_TICKS = 24 * 60 * 60 * 20L;
     private static final Map<UUID, PlayerProfile> CACHE = new ConcurrentHashMap<>();
 
     public static CompletableFuture<PlayerProfile> get(Player player) {return get(player.getUniqueId());}
@@ -25,20 +22,24 @@ public final class PlayerProfileCache {
         return load(uuid);
     }
 
-    public static BukkitTask startClearTask(JavaPlugin plugin) {
-        return Bukkit.getScheduler().runTaskTimerAsynchronously(
-                plugin,
-                PlayerProfileCache::clear,
-                CLEAR_INTERVAL_TICKS,
-                CLEAR_INTERVAL_TICKS
-        );
+    public static void remove(Player player) {remove(player.getUniqueId());}
+    public static void remove(String uuid) {remove(UUID.fromString(uuid));}
+    public static void remove(UUID uuid) {
+        CACHE.remove(uuid);
     }
 
     public static void clear() {
         CACHE.clear();
     }
 
-    private static CompletableFuture<PlayerProfile> load(UUID uuid) {
+    public static void init(PlayerProfile profile) {
+        UUID uuid = profile.getId();
+        if (uuid != null && profile.hasTextures()) {
+            CACHE.put(uuid, profile.clone());
+        }
+    }
+
+    public static CompletableFuture<PlayerProfile> load(UUID uuid) {
         return Bukkit.createProfile(uuid).update()
                 .thenApply(profile -> {
                     if (profile.hasTextures()) CACHE.put(uuid, profile);
