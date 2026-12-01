@@ -34,26 +34,39 @@ public final class ItemUtil {
         return hasNoMeta(item) || !item.getItemMeta().hasCustomName();
     }
 
+    public static boolean isNotInventoryMaterial(ItemStack item) {
+        return item == null || isNotInventoryMaterial(item.getType());
+    }
+    public static boolean isNotInventoryMaterial(Material material){
+        return material == null || !material.isItem() || material.isAir();
+    }
+
+    public static ItemStack getItemInMainHand(Player player){return player.getInventory().getItemInMainHand();}
     public static Material getMaterialInMainHand(Player player){
         ItemStack item = getItemInMainHand(player);
         return hasNoItem(item) ? null : item.getType();
     }
-    public static Material getMaterialInMainHandOrDefault(Player player){return getMaterialOrDefault(getItemInMainHand(player));}
+    public static String getMaterialNameInMainHand(Player player){
+        Material material = getMaterialInMainHand(player);
+        return material == null ? null : material.name();
+    }
 
-    public static ItemStack getItemInMainHand(Player player){return player.getInventory().getItemInMainHand();}
     public static ItemStack getItemInMainHandOrDefault(Player player){return getItemOrDefault(getItemInMainHand(player));}
+    public static Material getMaterialInMainHandOrDefault(Player player){return getItemInMainHandOrDefault(player).getType();}
+    public static String getMaterialNameInMainHandOrDefault(Player player) {return getMaterialInMainHandOrDefault(player).name();}
 
+    public static ItemStack getItemOrDefault(ItemStack item){return hasNoItem(item) ? defaultItem() : item;}
+    public static Material getMaterialOrDefault(ItemStack item){return getItemOrDefault(item).getType();}
     public static String getMaterialNameOrDefault(ItemStack item){return getMaterialOrDefault(item).name();}
 
-    public static Material getMaterialOrDefault(ItemStack item){
-        return hasNoItem(item) ? DEFAULT_MATERIAL : item.getType();
-    }
-
-    public static ItemStack getItemOrDefault(ItemStack item){
-        return hasNoItem(item) ? defaultItem() : item;
-    }
     public static ItemStack getItemOrDefault(String materialName){
-        try{return createItem(Material.valueOf(materialName));}catch(Exception exception){return defaultItem();}
+        Material material = getMaterialOrDefault(materialName);
+        return material == DEFAULT_MATERIAL || isNotInventoryMaterial(material) ? defaultItem() : createItem(material);
+    }
+    public static Material getMaterialOrDefault(String materialName) {
+        if(materialName == null || materialName.isBlank())return DEFAULT_MATERIAL;
+        Material material = Material.getMaterial(materialName);
+        return material == null ? DEFAULT_MATERIAL : material;
     }
 
     public static Component getItemCustomName(ItemStack item){
