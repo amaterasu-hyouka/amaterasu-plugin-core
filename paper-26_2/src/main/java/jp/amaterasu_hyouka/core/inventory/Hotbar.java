@@ -1,11 +1,11 @@
 package jp.amaterasu_hyouka.core.inventory;
 
-import java.util.Arrays;
-
 import jp.amaterasu_hyouka.core.util.ItemUtil;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.Arrays;
 
 public class Hotbar {
     private final ItemStack[] items;
@@ -33,7 +33,7 @@ public class Hotbar {
         }
     }
 
-    private void clearHotbar(Inventory inventory) {
+    public void clearHotbar(Inventory inventory) {
         for (int i = 0; i < 9; i++) inventory.clear(i);
     }
 
