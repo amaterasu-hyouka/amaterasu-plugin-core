@@ -66,7 +66,7 @@ public final class RenameDialog {
                     onSave.accept(TextUtil.formatName(input));
                 }, ClickCallback.Options.builder().build()))
                 .build();
-        ActionButton cancel = ActionButton.builder(Component.text("キャンセル")).build();
+        ActionButton cancel = CancelButton.create();
 
         Dialog dialog = Dialog.create(builder -> builder.empty()
                 .base(DialogBase.builder(Component.text("名前を変更"))

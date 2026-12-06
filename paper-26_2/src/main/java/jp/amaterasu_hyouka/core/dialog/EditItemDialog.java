@@ -84,7 +84,7 @@ public final class EditItemDialog {
                     onSave.accept(name, lore);
                 }, ClickCallback.Options.builder().build()))
                 .build();
-        ActionButton cancel = ActionButton.builder(Component.text("キャンセル")).build();
+        ActionButton cancel = CancelButton.create();
 
         List<DialogBody> body = new ArrayList<>(2);
         body.add(ColorHelpBody.COLOR_HELP_BODY);
