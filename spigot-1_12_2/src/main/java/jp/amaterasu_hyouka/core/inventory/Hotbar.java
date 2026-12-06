@@ -44,6 +44,10 @@ public class Hotbar {
         }
     }
 
+    public void clearHotbar(Inventory inventory) {
+        for (int i = 0; i < SIZE; i++) inventory.clear(i);
+    }
+
     public void setItem(int i, ItemStack item) {
         items[i] = item == null ? new ItemStack(Material.AIR) : item.clone();
     }
